@@ -24,6 +24,7 @@ const csp = [
     'https://www.youtube-nocookie.com',
     'https://www.googleapis.com',
     'https://*.googleapis.com',
+    'https://*.adtrafficquality.google',
     'https://vercel.live',
   ].join(' '),
   [
