@@ -890,7 +890,7 @@ function ChannelMock({
   placement: Placement | null
   interactive?: boolean
   logo?: { x: number; y: number } | null
-  stageRef?: RefObject<HTMLDivElement>
+  stageRef?: RefObject<HTMLDivElement | null>
   onPointerDown?: (event: ReactPointerEvent<HTMLDivElement>) => void
   onPointerMove?: (event: ReactPointerEvent<HTMLDivElement>) => void
   onPointerUp?: () => void

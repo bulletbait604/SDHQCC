@@ -30,7 +30,4 @@ export function buildTwitchAuthorizeUrl(input: {
   return url.toString()
 }
 
-export function safeReturnPath(value: string | null | undefined): string {
-  if (!value || !value.startsWith('/') || value.startsWith('//')) return '/'
-  return value
-}
+export { safeReturnPath } from '@/lib/http/safeReturnPath'

@@ -37,7 +37,9 @@ export function pollSubscriptionVerification(params: {
         return
       }
 
-      const response = await fetch(`/api/paypal-webhook?username=${encodeURIComponent(uname)}`)
+      const response = await fetch(`/api/paypal-webhook?username=${encodeURIComponent(uname)}`, {
+        credentials: 'include',
+      })
       const data = await response.json()
       if (data.verified) {
         clearInterval(poll)

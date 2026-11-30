@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createKickAuthURL } from '@/lib/kick-oauth'
 import { createKickOAuthState } from '@/lib/kick/kickOAuthStateStore'
+import { safeReturnPath } from '@/lib/http/safeReturnPath'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,9 +14,7 @@ function kickRedirectUri(req: NextRequest): string {
 export async function GET(req: NextRequest) {
   try {
     const redirectUri = kickRedirectUri(req)
-    const returnParam = req.nextUrl.searchParams.get('return')
-    const returnPath =
-      returnParam && returnParam.startsWith('/') && !returnParam.startsWith('//') ? returnParam : '/'
+    const returnPath = safeReturnPath(req.nextUrl.searchParams.get('return'), new URL(req.url).origin)
 
     const { url, state, codeVerifier } = await createKickAuthURL(redirectUri)
 

@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-export function middleware(request: NextRequest) {
-  // Allow all requests - no restrictions
+/** Next.js 16 network boundary. This app does not gate routes here. */
+export function proxy(_request: NextRequest) {
   return NextResponse.next()
 }
 

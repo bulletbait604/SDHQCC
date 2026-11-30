@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { safeReturnPath } from '@/lib/http/safeReturnPath'
 
 export default function KickCallbackPage() {
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading')
@@ -21,7 +23,7 @@ export default function KickCallbackPage() {
 
       if (!code || !state) {
         setStatus('error')
-        setErrorMessage('No authorization code received from KICK')
+        setErrorMessage('Kick did not return a complete login. Please try again.')
         return
       }
 
@@ -41,12 +43,10 @@ export default function KickCallbackPage() {
         const data = await response.json()
         setStatus('success')
 
-        const returnPath =
-          typeof data.returnPath === 'string' &&
-          data.returnPath.startsWith('/') &&
-          !data.returnPath.startsWith('//')
-            ? data.returnPath
-            : '/'
+        const returnPath = safeReturnPath(
+          typeof data.returnPath === 'string' ? data.returnPath : null,
+          window.location.origin
+        )
 
         setTimeout(() => {
           window.location.href = returnPath
@@ -90,7 +90,7 @@ export default function KickCallbackPage() {
             </div>
             <h2 className="text-2xl font-bold text-red-400 mb-2">Authentication Failed</h2>
             <p className="text-gray-300 mb-4">{errorMessage}</p>
-            <a href="/" className="sdhq-button inline-block">Return to Home</a>
+            <Link href="/" className="sdhq-button inline-block">Return to Home</Link>
           </>
         )}
       </div>

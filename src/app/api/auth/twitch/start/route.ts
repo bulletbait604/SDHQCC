@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
     const origin = new URL(req.url).origin
     const redirectUri = twitchRedirectUri(origin)
     const state = createOAuthState()
-    const returnPath = safeReturnPath(req.nextUrl.searchParams.get('return'))
+    const returnPath = safeReturnPath(req.nextUrl.searchParams.get('return'), origin)
     await createTwitchOAuthState({ state, redirectUri, returnPath })
     return NextResponse.redirect(buildTwitchAuthorizeUrl({ clientId, redirectUri, state }))
   } catch (error) {

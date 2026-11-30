@@ -41,8 +41,8 @@ const post4mePlatformEntrySchema = z.object({
 })
 
 const post4meMultiRawSchema = z.object({
-  results: z.array(z.record(z.unknown())).optional(),
-  platforms: z.record(z.unknown()).optional(),
+  results: z.array(z.record(z.string(), z.unknown())).optional(),
+  platforms: z.record(z.string(), z.unknown()).optional(),
 })
 
 type CoercedPost4MeEntry = {

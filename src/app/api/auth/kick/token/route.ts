@@ -16,38 +16,32 @@ import { BANNED_USER_MESSAGE, isUserBanned } from '@/lib/bannedUsers'
 import { isAllowlistedAdmin, resolveSiteRole } from '@/lib/home/ownerIdentity'
 
 import { consumeKickOAuthState } from '@/lib/kick/kickOAuthStateStore'
+import { safeReturnPath } from '@/lib/http/safeReturnPath'
 
 export async function POST(request: NextRequest) {
   try {
-    const { code, state, codeVerifier: legacyVerifier } = await request.json()
+    const body = (await request.json()) as { code?: unknown; state?: unknown }
+    const code = typeof body.code === 'string' ? body.code : ''
+    const state = typeof body.state === 'string' ? body.state : ''
 
-    if (!code) {
-      return NextResponse.json({ error: 'Authorization code is required' }, { status: 400 })
-    }
-
-    let codeVerifier = typeof legacyVerifier === 'string' ? legacyVerifier : undefined
-    let returnPath = '/'
-    let redirectUri = process.env.NEXT_PUBLIC_KICK_REDIRECT_URI
-
-    if (state) {
-      const stateRecord = await consumeKickOAuthState(state)
-      if (!stateRecord) {
-        return NextResponse.json(
-          { error: 'OAuth session expired or invalid. Please log in again.' },
-          { status: 400 }
-        )
-      }
-      codeVerifier = stateRecord.codeVerifier
-      returnPath = stateRecord.returnPath
-      redirectUri = stateRecord.redirectUri
-    }
-
-    if (!codeVerifier) {
+    if (!code || !state) {
       return NextResponse.json(
-        { error: 'Missing code verifier. Please try logging in again.' },
+        { error: 'Authorization code and OAuth state are required' },
         { status: 400 }
       )
     }
+
+    const stateRecord = await consumeKickOAuthState(state)
+    if (!stateRecord?.codeVerifier || !stateRecord.redirectUri) {
+      return NextResponse.json(
+        { error: 'OAuth session expired or invalid. Please log in again.' },
+        { status: 400 }
+      )
+    }
+
+    const codeVerifier = stateRecord.codeVerifier
+    const redirectUri = stateRecord.redirectUri
+    const returnPath = safeReturnPath(stateRecord.returnPath, new URL(request.url).origin)
 
     const clientId = process.env.NEXT_PUBLIC_KICK_CLIENT_ID
     const clientSecret = process.env.KICK_CLIENT_SECRET

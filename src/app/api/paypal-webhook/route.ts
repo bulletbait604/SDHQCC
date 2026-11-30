@@ -13,6 +13,11 @@ import {
 } from '@/lib/subscriptionFulfillmentDb'
 import { fulfillVerifiedCoinPurchase } from '@/lib/coinPurchaseFulfillment'
 import { fulfillVerifiedLifetimePurchase } from '@/lib/lifetimePurchaseFulfillment'
+import { AuthError, createAuthErrorResponse, verifyAuth } from '@/lib/auth/verifyAuth'
+import { isStaffRole } from '@/lib/auth/staffAccess'
+import { isAllowlistedOwner } from '@/lib/ownerAllowlist'
+import { canReadSubscriptionStatus } from '@/lib/paypal/subscriptionStatusAccess'
+import { verifyPayPalWebhookSignature } from '@/lib/paypal/verifyWebhookSignature'
 
 // Legacy in-memory storage - kept for backwards compatibility
 declare global {
@@ -176,6 +181,16 @@ export async function POST(req: NextRequest) {
       // Handle PayPal subscription webhook events
       try {
         const eventData = JSON.parse(body)
+        const signature = await verifyPayPalWebhookSignature(req.headers, eventData)
+        if (signature === 'rejected') {
+          console.error('PayPal webhook signature verification failed')
+          return NextResponse.json({ status: 'error', message: 'Invalid webhook signature' }, { status: 400 })
+        }
+        if (signature === 'not-configured') {
+          console.warn(
+            'PayPal webhook signature check skipped: set PAYPAL_WEBHOOK_ID (and PAYPAL_WEBHOOK_ID_SANDBOX in sandbox)'
+          )
+        }
         const eventType = eventData.event_type
         
         // Handle subscription activation
@@ -711,93 +726,78 @@ export async function POST(req: NextRequest) {
   }
 }
 
-// Handle GET: client polls `?username=` after checkout until MongoDB shows subscription (production-safe).
-// Debug listing without `username` stays dev-only.
+// Authenticated status poll after checkout. The PayPal webhook itself is POST-only.
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
   const username = searchParams.get('username')
+  if (!username?.trim()) {
+    return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  }
 
   try {
-    if (username) {
-      const client = await clientPromise
-      const db = client.db('sdhq')
-
-      const subscription = await db.collection('subscriptions').findOne({
-        username: username.toLowerCase(),
-        status: 'ACTIVE',
+    const sessionUser = await verifyAuth(req)
+    const requested = username.replace(/^@/, '').trim().toLowerCase()
+    const staff = isStaffRole(sessionUser.role) || isAllowlistedOwner(sessionUser.username)
+    if (
+      !canReadSubscriptionStatus({
+        sessionUsername: sessionUser.username,
+        requestedUsername: requested,
+        staff,
       })
-
-      if (subscription) {
-        return NextResponse.json({
-          verified: true,
-          username: subscription.username,
-          subscriptionId: subscription.subscriptionId,
-          verifiedAt: subscription.createdAt,
-          status: subscription.status,
-          isLifetime: subscription.isLifetime || subscription.planId === 'lifetime',
-        })
-      }
-
-      const userRow = await db.collection('users').findOne({ username: username.toLowerCase() })
-      const role = userRow?.role as string | undefined
-      if (role === 'subscriber' || role === 'subscriber_lifetime') {
-        return NextResponse.json({
-          verified: true,
-          username: (userRow?.username as string) ?? username.toLowerCase(),
-          subscriptionId: null,
-          verifiedAt:
-            typeof userRow?.updatedAt === 'string'
-              ? userRow.updatedAt
-              : new Date().toISOString(),
-          status: 'ACTIVE',
-          isLifetime: role === 'subscriber_lifetime',
-        })
-      }
-
-      const verifiedUser = global.verifiedUsers.get(username.toLowerCase())
-      if (verifiedUser) {
-        return NextResponse.json({
-          verified: true,
-          username: verifiedUser.username,
-          subscriptionId: verifiedUser.subscriptionId,
-          verifiedAt: verifiedUser.verifiedAt,
-          status: verifiedUser.status,
-          isLifetime: false,
-        })
-      }
-
-      return NextResponse.json({ verified: false })
+    ) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
-    if (process.env.NODE_ENV === 'production') {
-      return NextResponse.json({ error: 'Not found' }, { status: 404 })
-    }
-
-    // Get all subscriptions from MongoDB (local/debug only)
     const client = await clientPromise
     const db = client.db('sdhq')
-    const subscriptions = await db.collection('subscriptions').find({}).toArray()
-    
-    const webhookUrl = process.env.VERCEL_URL 
-      ? `https://${process.env.VERCEL_URL}/api/paypal-webhook`
-      : (process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000') + '/api/paypal-webhook'
-    
-    return NextResponse.json({ 
-      message: 'PayPal webhook endpoint active with MongoDB persistence',
-      setup: 'Configure this URL in your PayPal webhook settings',
-      url: webhookUrl,
-      database: 'MongoDB',
-      subscriptions: subscriptions.map(s => ({
-        username: s.username,
-        subscriptionId: s.subscriptionId,
-        status: s.status,
-        createdAt: s.createdAt,
-        updatedAt: s.updatedAt
-      })),
-      legacyVerifiedUsers: Array.from(global.verifiedUsers.values()),
-      legacyVerifiedPayments: Array.from(global.verifiedPayments.values())
+
+    const subscription = await db.collection('subscriptions').findOne({
+      username: requested,
+      status: 'ACTIVE',
     })
+
+    if (subscription) {
+      return NextResponse.json({
+        verified: true,
+        username: subscription.username,
+        subscriptionId: subscription.subscriptionId,
+        verifiedAt: subscription.createdAt,
+        status: subscription.status,
+        isLifetime: subscription.isLifetime || subscription.planId === 'lifetime',
+      })
+    }
+
+    const userRow = await db.collection('users').findOne({ username: requested })
+    const role = userRow?.role as string | undefined
+    if (role === 'subscriber' || role === 'subscriber_lifetime') {
+      return NextResponse.json({
+        verified: true,
+        username: (userRow?.username as string) ?? requested,
+        subscriptionId: null,
+        verifiedAt:
+          typeof userRow?.updatedAt === 'string'
+            ? userRow.updatedAt
+            : new Date().toISOString(),
+        status: 'ACTIVE',
+        isLifetime: role === 'subscriber_lifetime',
+      })
+    }
+
+    const verifiedUser = global.verifiedUsers.get(requested)
+    if (verifiedUser) {
+      return NextResponse.json({
+        verified: true,
+        username: verifiedUser.username,
+        subscriptionId: verifiedUser.subscriptionId,
+        verifiedAt: verifiedUser.verifiedAt,
+        status: verifiedUser.status,
+        isLifetime: false,
+      })
+    }
+
+    return NextResponse.json({ verified: false })
   } catch (error) {
+    if (error instanceof AuthError) return createAuthErrorResponse(error)
     console.error('PayPal webhook GET error:', error)
     return NextResponse.json({ error: 'Failed to fetch data' }, { status: 500 })
   }

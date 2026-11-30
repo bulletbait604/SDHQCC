@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { fal } from "@fal-ai/client";
 import { GoogleGenAI, Modality } from "@google/genai";
-import { createHash } from "crypto";
-import { v4 as uuidv4 } from "uuid";
+import { createHash, randomUUID } from "crypto";
 import {
   deleteFileFromR2,
   generatePresignedReadUrl,
@@ -972,7 +971,7 @@ async function stagingImageUrlForFal(params: {
   const buf = Buffer.from(params.imageBase64, "base64");
   const ext =
     mime.includes("png") ? "png" : mime.includes("webp") ? "webp" : "jpeg";
-  const stagingKey = `thumbnails/${params.sessionId || uuidv4()}/fal-source-${uuidv4()}.${ext}`;
+  const stagingKey = `thumbnails/${params.sessionId || randomUUID()}/fal-source-${randomUUID()}.${ext}`;
 
   try {
     await r2.send(
@@ -1254,7 +1253,7 @@ CRITICAL EDIT REQUIREMENT:
   }
   const ext =
     contentType.includes("png") ? "png" : contentType.includes("webp") ? "webp" : "jpeg";
-  const key = `thumbnails/${params.sessionId || uuidv4()}/${uuidv4()}.${ext}`;
+  const key = `thumbnails/${params.sessionId || randomUUID()}/${randomUUID()}.${ext}`;
 
   const sanitizedPrompt = params.prompt
     .replace(/[\r\n]+/g, " ")
@@ -1400,7 +1399,7 @@ async function generateThumbnailFal(params: {
         : downloaded.contentType.includes("webp")
           ? "webp"
           : "jpeg";
-    const key = `thumbnails/${params.sessionId || uuidv4()}/${uuidv4()}.${ext}`;
+    const key = `thumbnails/${params.sessionId || randomUUID()}/${randomUUID()}.${ext}`;
     const sanitizedPrompt = params.prompt
       .replace(/[\r\n]+/g, " ")
       .replace(/[^\x20-\x7E]/g, "")

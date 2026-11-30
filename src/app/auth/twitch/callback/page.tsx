@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { safeReturnPath } from '@/lib/http/safeReturnPath'
 
 export default function TwitchCallbackPage() {
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading')
@@ -32,10 +34,10 @@ export default function TwitchCallbackPage() {
         const data = await response.json().catch(() => ({}))
         if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'Could not log in with Twitch.')
         setStatus('success')
-        const returnPath =
-          typeof data.returnPath === 'string' && data.returnPath.startsWith('/') && !data.returnPath.startsWith('//')
-            ? data.returnPath
-            : '/'
+        const returnPath = safeReturnPath(
+          typeof data.returnPath === 'string' ? data.returnPath : null,
+          window.location.origin
+        )
         window.setTimeout(() => {
           window.location.href = returnPath
         }, 400)
@@ -61,9 +63,9 @@ export default function TwitchCallbackPage() {
           <>
             <h2 className="mb-2 text-2xl font-bold text-red-400">Twitch login failed</h2>
             <p className="mb-4 text-gray-300">{errorMessage}</p>
-            <a href="/" className="sdhq-button inline-block">
+            <Link href="/" className="sdhq-button inline-block">
               Return home
-            </a>
+            </Link>
           </>
         ) : null}
       </div>
