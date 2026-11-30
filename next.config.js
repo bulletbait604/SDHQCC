@@ -24,6 +24,7 @@ const csp = [
     'https://www.youtube-nocookie.com',
     'https://www.googleapis.com',
     'https://*.googleapis.com',
+    'https://vercel.live',
   ].join(' '),
   [
     "style-src 'self' 'unsafe-inline'",
@@ -85,6 +86,8 @@ const csp = [
     'https://*.googlesyndication.com',
     'https://*.doubleclick.net',
     'https://*.googleadservices.com',
+    'https://*.adtrafficquality.google',
+    'https://vercel.live',
   ].join(' '),
   [
     "frame-src 'self'",
@@ -103,6 +106,7 @@ const csp = [
     'https://*.twitch.tv',
     'https://*.doubleclick.net',
     'https://*.googlesyndication.com',
+    'https://vercel.live',
   ].join(' '),
   "media-src 'self' blob: data: https://*.kick.com https://*.twitch.tv https://*.jtvnw.net",
   "worker-src 'self' blob:",
