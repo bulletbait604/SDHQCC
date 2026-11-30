@@ -53,6 +53,7 @@ const csp = [
     'https://*.google.com',
     'https://*.doubleclick.net',
     'https://*.googlesyndication.com',
+    'https://*.adtrafficquality.google',
   ].join(' '),
   "font-src 'self' data: https://fonts.gstatic.com https://*.paypalobjects.com",
   [
