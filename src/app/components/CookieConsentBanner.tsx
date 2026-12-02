@@ -10,41 +10,41 @@ interface Props {
 
 export default function CookieConsentBanner({ onAccept, onDecline, darkMode = true }: Props) {
   return (
-    <div className={`fixed bottom-4 left-4 right-4 z-50 p-4 md:bottom-6 md:left-6 md:right-6 ${darkMode ? 'bg-sdhq-dark-900/95 border-white/10' : 'bg-white/95 border-sdhq-cyan-200'} border rounded-2xl shadow-2xl backdrop-blur-xl animate-slide-up`}>
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className={`text-sm ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-          <p className="mb-1">
-            <span className="font-semibold">We use cookies</span> for essential features (sign-in, security) and, if
-            you accept, personalized ads. Tab navigation is saved in your page URL so refresh keeps your place—not via
-            tracking cookies. See our{' '}
-            <Link href="/privacy" className="text-sdhq-cyan-500 hover:underline">
+    <div
+      className={`fixed inset-x-0 bottom-0 z-50 border-t p-3 shadow-2xl backdrop-blur-xl sm:inset-x-auto sm:bottom-6 sm:left-6 sm:right-6 sm:rounded-2xl sm:border sm:p-4 ${
+        darkMode ? 'border-white/10 bg-sdhq-dark-900/95' : 'border-sdhq-cyan-200 bg-white/95'
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <div className={`text-sm leading-snug ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+          <p>
+            <span className="font-semibold">We use cookies</span> for sign-in and, if you accept, personalized ads.{' '}
+            <Link href="/privacy" className="inline-flex min-h-11 items-center text-sdhq-cyan-500 underline sm:min-h-0">
               Privacy Policy
             </Link>{' '}
             and{' '}
-            <Link href="/terms" className="text-sdhq-cyan-500 hover:underline">
+            <Link href="/terms" className="inline-flex min-h-11 items-center text-sdhq-cyan-500 underline sm:min-h-0">
               Terms of Service
             </Link>
             .
           </p>
-          <p className={`text-xs ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>
+          <p className={`mt-1 hidden text-xs sm:block ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>
             Essential cookies are always used for login. Advertising cookies are optional—Decline to limit ad
             personalization. Subscribers may enjoy an ad-reduced experience.
           </p>
         </div>
-        <div className="flex gap-3 flex-shrink-0">
+        <div className="flex shrink-0 gap-2 sm:gap-3">
           <button
             onClick={onDecline}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              darkMode 
-                ? 'text-gray-400 hover:text-white' 
-                : 'text-gray-600 hover:text-gray-900'
+            className={`min-h-11 flex-1 rounded-lg px-4 text-sm font-medium sm:flex-none sm:py-2 ${
+              darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-700 hover:text-gray-900'
             }`}
           >
             Decline
           </button>
           <button
             onClick={onAccept}
-            className="px-6 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-sdhq-cyan-500 to-sdhq-green-500 text-black hover:from-sdhq-cyan-600 hover:to-sdhq-green-600 transition-all"
+            className="min-h-11 flex-1 rounded-lg bg-gradient-to-r from-sdhq-cyan-500 to-sdhq-green-500 px-6 text-sm font-semibold text-black sm:flex-none sm:py-2"
           >
             Accept
           </button>

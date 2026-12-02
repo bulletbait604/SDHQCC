@@ -49,7 +49,7 @@ export default function HomeFooter({
               href="https://www.paypal.com/paypalme/bulletbait604/5"
               target="_blank"
               rel="noopener noreferrer"
-              className={`mt-3 inline-flex items-center rounded-xl px-4 py-2 text-sm font-semibold transition-all hover:-translate-y-0.5 ${
+              className={`mt-3 inline-flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-semibold transition-all hover:-translate-y-0.5 sm:min-h-0 ${
                 darkMode
                   ? 'bg-sdhq-cyan-500/15 text-sdhq-cyan-200 hover:bg-sdhq-cyan-500/25'
                   : 'bg-sdhq-cyan-100 text-sdhq-cyan-800 hover:bg-sdhq-cyan-200'
@@ -62,7 +62,7 @@ export default function HomeFooter({
             <button
               type="button"
               onClick={onOpenPrivacy}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all hover:-translate-y-0.5 ${
+              className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold transition-all hover:-translate-y-0.5 sm:min-h-0 ${
                 darkMode
                   ? 'bg-white/5 text-sdhq-cyan-300 hover:bg-white/10'
                   : 'border border-sdhq-cyan-300 bg-white text-sdhq-cyan-800 hover:bg-cyan-50 shadow-sm'
@@ -73,7 +73,7 @@ export default function HomeFooter({
             <button
               type="button"
               onClick={onOpenTerms}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all hover:-translate-y-0.5 ${
+              className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold transition-all hover:-translate-y-0.5 sm:min-h-0 ${
                 darkMode
                   ? 'bg-white/5 text-sdhq-cyan-300 hover:bg-white/10'
                   : 'border border-sdhq-cyan-300 bg-white text-sdhq-cyan-800 hover:bg-cyan-50 shadow-sm'

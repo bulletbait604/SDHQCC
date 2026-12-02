@@ -447,7 +447,7 @@ export default function EmoteMakerTab({
               maxLength={800}
               rows={4}
               placeholder="A cheerful frog in a tiny crown, waving"
-              className={`w-full rounded-xl border px-3 py-2 text-sm outline-none ${
+              className={`w-full rounded-xl border px-3 py-2 text-base outline-none sm:text-sm ${
                 darkMode
                   ? 'border-white/10 bg-black/30 text-white placeholder:text-white/40'
                   : 'border-sdhq-cyan-100 bg-white text-gray-900'

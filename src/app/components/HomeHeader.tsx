@@ -72,7 +72,7 @@ export default function HomeHeader({
   return (
     <header className={headerClasses}>
       <div className="container mx-auto px-3 py-2.5 sm:px-4 sm:py-3">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2 sm:items-center">
+        <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center sm:gap-x-3 sm:gap-y-2">
           <div className="flex min-w-0 items-center justify-self-start">
             {user ? (
               <div className="flex items-start gap-3">
@@ -208,7 +208,7 @@ export default function HomeHeader({
             )}
           </div>
 
-          <div className="flex items-center justify-end flex-wrap gap-x-3 gap-y-2 justify-self-end">
+          <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:justify-self-end sm:gap-x-3">
             <Button
               variant="outline"
               size="sm"
@@ -221,7 +221,7 @@ export default function HomeHeader({
             <select
               value={language}
               onChange={(e) => onLanguageChange(e.target.value as HomeLanguage)}
-              className={`px-3 py-1.5 rounded-xl text-base border transition-all ${
+              className={`min-h-11 rounded-xl border px-3 py-1.5 text-base transition-all sm:min-h-0 ${
                 darkMode
                   ? 'bg-sdhq-dark-800/80 border-white/15 text-white hover:border-sdhq-cyan-400'
                   : 'bg-white border-sdhq-cyan-200 text-gray-900 hover:border-sdhq-cyan-400'
@@ -276,8 +276,8 @@ export default function HomeHeader({
                 </Button>
               </>
             ) : (
-              <div className="flex items-center gap-2">
-                <Button onClick={onLogin} className="sdhq-button">
+              <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+                <Button onClick={onLogin} className="sdhq-button w-full justify-center sm:w-auto">
                   {loginLabel}
                 </Button>
                 {twitchLoginLabel && onTwitchLogin ? (

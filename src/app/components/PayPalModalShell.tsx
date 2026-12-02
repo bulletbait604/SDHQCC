@@ -24,7 +24,7 @@ export default function PayPalModalShell({
             <button
               type="button"
               onClick={onClose}
-              className={`p-1 rounded-full hover:bg-gray-200 ${darkMode ? 'hover:bg-sdhq-dark-700 text-white' : 'text-gray-600'}`}
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full hover:bg-gray-200 sm:min-h-0 sm:min-w-0 sm:p-1 ${darkMode ? 'hover:bg-sdhq-dark-700 text-white' : 'text-gray-600'}`}
             >
               <X className="w-5 h-5" />
             </button>
