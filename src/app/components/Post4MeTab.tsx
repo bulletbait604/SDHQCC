@@ -233,7 +233,7 @@ export default function Post4MeTab({
 
   return (
     <div className={`relative ${isDisabled ? 'pointer-events-none opacity-60' : ''}`}>
-      <div className="mb-3 flex justify-center gap-3">
+      <div className="mb-3 flex w-full min-w-0 flex-wrap justify-center gap-3">
         {bannerLogos.map((platform) => (
           <img
             key={platform.id}

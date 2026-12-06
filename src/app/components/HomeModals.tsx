@@ -1,5 +1,7 @@
 'use client'
 
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Button } from '@/components/ui/button'
 import { Crown, Sun, Moon, Trash2, X } from 'lucide-react'
 import type { HomeLanguage } from '@/lib/home/types'
@@ -13,8 +15,11 @@ interface ModalShellProps {
 }
 
 function ModalShell({ darkMode, title, onClose, children, maxWidth = 'max-w-md' }: ModalShellProps) {
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-fade-in">
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  if (!mounted) return null
+  return createPortal(
+    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-fade-in">
       <div
         className={`${darkMode ? 'bg-sdhq-dark-800 border-white/10' : 'bg-white border-sdhq-cyan-100'} ${maxWidth} w-full rounded-2xl border p-6 shadow-2xl animate-slide-up`}
       >
@@ -30,7 +35,8 @@ function ModalShell({ darkMode, title, onClose, children, maxWidth = 'max-w-md' 
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 

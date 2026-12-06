@@ -472,7 +472,7 @@ export default function BannerSizerTab({
   }
 
   return (
-    <div>
+    <div className="min-w-0 max-w-full overflow-x-clip">
       <p className={`mx-auto mb-4 max-w-3xl text-center text-sm ${textClasses}`}>{description}</p>
       <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
         <div className="space-y-3">
@@ -532,10 +532,10 @@ export default function BannerSizerTab({
                 {bannerPresetsInGroup(group.id).map((item) => {
                   const active = item.id === preset.id
                   return (
-                    <div key={item.id} className="flex items-start gap-2">
+                    <div key={item.id} className="flex min-h-11 items-center gap-2">
                       <input
                         type="checkbox"
-                        className="mt-2"
+                        className="h-6 w-6 shrink-0 accent-cyan-400"
                         checked={Boolean(selected[item.id])}
                         aria-label={`Show ${item.name} preview`}
                         onChange={(event) => setPlatformOn(item.id, event.target.checked)}
@@ -543,7 +543,7 @@ export default function BannerSizerTab({
                       <button
                         type="button"
                         onClick={() => setActiveId(item.id)}
-                        className={`min-w-0 flex-1 rounded-xl px-2 py-1.5 text-left ${
+                        className={`min-h-11 min-w-0 flex-1 rounded-xl px-2 py-1.5 text-left ${
                           active
                             ? 'bg-gradient-to-r from-sdhq-cyan-500 to-sdhq-green-500 text-black'
                             : darkMode
@@ -565,8 +565,8 @@ export default function BannerSizerTab({
           ))}
         </div>
 
-        <div className="space-y-3">
-          <section className={`rounded-2xl border p-3 ${panel}`} aria-label="Selected platform previews">
+        <div className="min-w-0 max-w-full space-y-3">
+          <section className={`min-w-0 max-w-full overflow-hidden rounded-2xl border p-3 ${panel}`} aria-label="Selected platform previews">
             <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
               <div>
                 <h4 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-gray-900'}`}>
@@ -708,10 +708,10 @@ export default function BannerSizerTab({
               />
             </section>
             <div className="flex flex-wrap items-center gap-3">
-              <label className={`text-xs ${muted}`}>
+              <label className={`flex min-h-11 w-full items-center gap-2 text-xs sm:min-h-0 ${muted}`}>
                 Zoom
                 <input
-                  className="ml-2 align-middle"
+                  className="h-11 min-w-0 flex-1 sm:h-2"
                   type="range"
                   min={0.2}
                   max={4}
@@ -900,9 +900,9 @@ function ChannelMock({
   const site = siteChrome(preset.id)
   const avatarOverBanner = preset.id.startsWith('kick') || preset.id.startsWith('youtube') || preset.id.startsWith('club')
   return (
-    <div>
+    <div className="min-w-0 max-w-full overflow-hidden">
       <p className={`mb-1 text-[11px] font-semibold ${darkMode ? 'text-white' : 'text-gray-900'}`}>{view.label}</p>
-      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0b0d10]">
+      <div className="max-w-full overflow-hidden rounded-xl border border-white/10 bg-[#0b0d10]">
         <div className="flex items-center gap-2 px-2 py-1.5">
           <span className="h-4 w-4 rounded-full" style={{ background: site.accent }} />
           <span className="text-[11px] font-semibold text-white">{site.name}</span>
@@ -918,52 +918,45 @@ function ChannelMock({
             onPointerMove={interactive ? onPointerMove : undefined}
             onPointerUp={interactive ? onPointerUp : undefined}
             onKeyDown={interactive ? onKeyDown : undefined}
-            className={`relative overflow-hidden bg-[#111114] ${interactive ? 'cursor-grab' : ''}`}
+            className={`relative w-full max-w-full overflow-hidden bg-[#111114] ${interactive ? 'cursor-grab' : ''}`}
             style={{ aspectRatio: `${windowRect.width} / ${windowRect.height}` }}
           >
             <div
-              className="absolute"
-              style={{
-                width: `${(preset.width / windowRect.width) * 100}%`,
-                height: `${(preset.height / windowRect.height) * 100}%`,
-                left: `${(-windowRect.x / windowRect.width) * 100}%`,
-                top: `${(-windowRect.y / windowRect.height) * 100}%`,
-              }}
+              className="absolute inset-0 overflow-hidden"
+              style={
+                imageUrl && placement
+                  ? {
+                      backgroundImage: `url("${imageUrl}")`,
+                      backgroundRepeat: 'no-repeat',
+                      backgroundSize: `${(placement.dw / windowRect.width) * 100}% ${(placement.dh / windowRect.height) * 100}%`,
+                      backgroundPosition: `${((placement.dx - windowRect.x) / windowRect.width) * 100}% ${((placement.dy - windowRect.y) / windowRect.height) * 100}%`,
+                    }
+                  : undefined
+              }
             >
-              {imageUrl && placement ? (
-                <div
-                  className="absolute"
-                  style={{
-                    left: `${(placement.dx / preset.width) * 100}%`,
-                    top: `${(placement.dy / preset.height) * 100}%`,
-                    width: `${(placement.dw / preset.width) * 100}%`,
-                    height: `${(placement.dh / preset.height) * 100}%`,
-                    backgroundImage: `url("${imageUrl}")`,
-                    backgroundSize: '100% 100%',
-                  }}
-                />
-              ) : null}
-              {view.marks.map((mark) => (
-                <div
-                  key={mark.id}
-                  className={`pointer-events-none absolute border-2 border-dashed ${mark.tone === 'safe' ? 'border-sdhq-green-400' : 'border-amber-300'}`}
-                  style={{
-                    left: `${(mark.rect.x / preset.width) * 100}%`,
-                    top: `${(mark.rect.y / preset.height) * 100}%`,
-                    width: `${(mark.rect.width / preset.width) * 100}%`,
-                    height: `${(mark.rect.height / preset.height) * 100}%`,
-                  }}
-                />
-              ))}
+              {view.marks.map((mark) => {
+                const left = Math.max(0, ((mark.rect.x - windowRect.x) / windowRect.width) * 100)
+                const top = Math.max(0, ((mark.rect.y - windowRect.y) / windowRect.height) * 100)
+                const right = Math.min(100, ((mark.rect.x + mark.rect.width - windowRect.x) / windowRect.width) * 100)
+                const bottom = Math.min(100, ((mark.rect.y + mark.rect.height - windowRect.y) / windowRect.height) * 100)
+                if (right - left < 1 || bottom - top < 1) return null
+                return (
+                  <div
+                    key={mark.id}
+                    className={`pointer-events-none absolute border-2 border-dashed ${mark.tone === 'safe' ? 'border-sdhq-green-400' : 'border-amber-300'}`}
+                    style={{ left: `${left}%`, top: `${top}%`, width: `${right - left}%`, height: `${bottom - top}%` }}
+                  />
+                )
+              })}
               {logo && placement ? (
                 <button
                   type="button"
                   data-logo="1"
                   aria-label="Text or logo marker"
-                  className="absolute z-10 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-sdhq-green-500 shadow"
+                  className="absolute z-10 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-sdhq-green-500 shadow"
                   style={{
-                    left: `${((placement.dx + logo.x * placement.dw) / preset.width) * 100}%`,
-                    top: `${((placement.dy + logo.y * placement.dh) / preset.height) * 100}%`,
+                    left: `${Math.min(100, Math.max(0, ((placement.dx + logo.x * placement.dw - windowRect.x) / windowRect.width) * 100))}%`,
+                    top: `${Math.min(100, Math.max(0, ((placement.dy + logo.y * placement.dh - windowRect.y) / windowRect.height) * 100))}%`,
                   }}
                 />
               ) : null}

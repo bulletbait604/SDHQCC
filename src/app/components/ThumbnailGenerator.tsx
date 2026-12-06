@@ -421,7 +421,7 @@ export default function ThumbnailGenerator({
       )}
       
       {/* Platform Logos (omit youtube-long — same artwork as Shorts in banner strip) */}
-      <div className="mb-3 flex justify-center gap-3">
+      <div className="mb-3 flex w-full min-w-0 flex-wrap justify-center gap-3">
         {platforms.filter((p) => p.id !== 'youtube-long').map((platform) => (
           <Image
             key={platform.id}
@@ -626,7 +626,7 @@ export default function ThumbnailGenerator({
             <button
               onClick={() => generate()}
               disabled={isGenerating || !canGenerate}
-              className="w-full py-4 rounded-xl font-bold text-lg transition-all bg-gradient-to-r from-sdhq-cyan-500 to-sdhq-green-500 hover:from-sdhq-cyan-600 hover:to-sdhq-green-600 text-black disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 hover:shadow-[0_0_30px_rgba(6,182,212,0.4)]"
+              className="flex w-full items-center justify-center gap-2 whitespace-normal rounded-xl bg-gradient-to-r from-sdhq-cyan-500 to-sdhq-green-500 px-4 py-4 text-center text-lg font-bold text-black transition-all hover:from-sdhq-cyan-600 hover:to-sdhq-green-600 hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isGenerating ? (
                 <>

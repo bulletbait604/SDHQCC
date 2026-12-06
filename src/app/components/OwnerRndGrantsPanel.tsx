@@ -116,11 +116,11 @@ export default function OwnerRndGrantsPanel({ darkMode, usersWithRoles }: Props)
         {GRANTABLE_RND_TABS.map((id) => (
           <label
             key={id}
-            className={`flex items-center gap-2 rounded-md border px-3 py-2 text-sm ${
+            className={`flex min-h-11 items-center gap-2 rounded-md border px-3 py-2 text-sm ${
               darkMode ? 'border-sdhq-dark-600 text-white' : 'border-gray-200 text-gray-900'
             }`}
           >
-            <input type="checkbox" checked={tabs.includes(id)} onChange={() => toggle(id)} />
+            <input type="checkbox" className="h-6 w-6 shrink-0" checked={tabs.includes(id)} onChange={() => toggle(id)} />
             {RND_TAB_LABELS[id]}
           </label>
         ))}

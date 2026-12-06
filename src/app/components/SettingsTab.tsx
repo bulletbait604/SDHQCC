@@ -269,12 +269,12 @@ export default function SettingsTab({
     {/* Activity Feed - Admin and Owner only */}
     {(userRole === 'admin' || userRole === 'owner') && (
       <div className={`p-4 rounded-lg border-2 ${darkMode ? 'bg-sdhq-dark-700 border-sdhq-green-500/30' : 'bg-gray-50 border-sdhq-cyan-200'}`}>
-        <div className="flex items-center justify-between mb-2">
+        <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <h4 className={`font-semibold flex items-center ${darkMode ? 'text-white' : 'text-gray-900'}`}>
             <TrendingUp className="w-5 h-5 mr-2 text-sdhq-green-500" />
             Activity Feed
           </h4>
-          <div className="flex gap-2 shrink-0">
+          <div className="flex flex-wrap gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -374,7 +374,7 @@ export default function SettingsTab({
           </div>
         </div>
         
-        <div className={`space-y-2 max-h-80 overflow-y-auto border rounded-lg p-2 ${darkMode ? 'border-sdhq-dark-600' : 'border-gray-200'}`}>
+        <div className={`max-h-80 space-y-2 overflow-x-hidden overflow-y-auto rounded-lg border p-2 ${darkMode ? 'border-sdhq-dark-600' : 'border-gray-200'}`}>
           {activityLog.length === 0 ? (
             <p className={`text-base ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>No activity yet.</p>
           ) : (
@@ -449,15 +449,15 @@ export default function SettingsTab({
                     darkMode ? 'bg-sdhq-dark-800 border-sdhq-dark-600' : 'bg-white border-gray-200'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
+                  <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                       <span className="text-base">{getActionIcon()}</span>
                       <span className={`font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>{entry.username}</span>
                       <span className={`text-sm font-semibold uppercase ${getActionColor()}`}>
                         {formatActivityActionLabel(entry.action)}
                       </span>
                     </div>
-                    <span className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                    <span className={`whitespace-normal text-sm sm:shrink-0 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                       {new Date(entry.timestamp).toLocaleString()}
                     </span>
                   </div>
@@ -510,13 +510,13 @@ export default function SettingsTab({
         
         {/* Search and Assign Role */}
         <div className="space-y-3 mb-4">
-          <div className="flex space-x-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:space-x-2">
             <input
               type="text"
               value={roleSearchUsername}
               onChange={(e) => setRoleSearchUsername(e.target.value)}
               placeholder="Enter username to assign role..."
-              className={`flex-1 px-3 py-2 rounded-md border ${
+              className={`w-full min-w-0 flex-1 px-3 py-2 rounded-md border text-base ${
                 darkMode 
                   ? 'bg-sdhq-dark-800 border-sdhq-dark-600 text-white placeholder-gray-500' 
                   : 'bg-white border-gray-300 text-gray-900 placeholder-gray-400'
@@ -525,7 +525,7 @@ export default function SettingsTab({
             <select
               value={selectedRole}
               onChange={(e) => setSelectedRole(e.target.value as Role)}
-              className={`px-3 py-2 rounded-md border ${
+              className={`w-full min-w-0 px-3 py-2 rounded-md border text-base sm:w-auto ${
                 darkMode 
                   ? 'bg-sdhq-dark-800 border-sdhq-dark-600 text-white' 
                   : 'bg-white border-gray-300 text-gray-900'
@@ -542,7 +542,7 @@ export default function SettingsTab({
             <Button 
               onClick={() => roleSearchUsername && onUpdateRole(roleSearchUsername, selectedRole)}
               disabled={!roleSearchUsername}
-              className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white"
+              className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white sm:w-auto"
             >
               <CheckCircle className="w-4 h-4 mr-1" />
               Assign
@@ -555,11 +555,11 @@ export default function SettingsTab({
           <p className={`text-sm font-medium ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
             Manual Coin Grant (+/-)
           </p>
-          <div className="flex space-x-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:space-x-2">
             <select
               value={coinGrantUsername}
               onChange={(e) => setCoinGrantUsername(e.target.value)}
-              className={`flex-1 px-3 py-2 rounded-md border ${
+              className={`w-full min-w-0 flex-1 px-3 py-2 rounded-md border text-base ${
                 darkMode
                   ? 'bg-sdhq-dark-800 border-sdhq-dark-600 text-white'
                   : 'bg-white border-gray-300 text-gray-900'
@@ -576,7 +576,7 @@ export default function SettingsTab({
                   </option>
                 ))}
             </select>
-            <div className={`flex items-center space-x-1 rounded-md border px-2 ${
+            <div className={`flex min-h-11 w-full items-center justify-between gap-1 rounded-md border px-2 sm:w-auto sm:min-h-0 ${
               darkMode ? 'bg-sdhq-dark-800 border-sdhq-dark-600' : 'bg-white border-gray-300'
             }`}>
               <button
@@ -605,7 +605,7 @@ export default function SettingsTab({
             <Button
               onClick={() => onGrantCoins(coinGrantAmount)}
               disabled={!coinGrantUsername.trim() || coinGrantAmount === 0 || isGrantingCoins}
-              className={`${
+              className={`w-full sm:w-auto ${
                 coinGrantAmount >= 0 
                   ? 'bg-gradient-to-r from-sdhq-cyan-500 to-sdhq-green-500 text-black'
                   : 'bg-gradient-to-r from-red-500 to-orange-500 text-white'
@@ -620,18 +620,18 @@ export default function SettingsTab({
         </div>
         
         {/* Users with Roles List */}
-        <div className={`space-y-2 max-h-80 overflow-y-auto border rounded-lg p-2 ${darkMode ? 'border-sdhq-dark-600' : 'border-gray-200'}`}>
+        <div className={`max-h-80 space-y-2 overflow-x-hidden overflow-y-auto rounded-lg border p-2 ${darkMode ? 'border-sdhq-dark-600' : 'border-gray-200'}`}>
           {usersWithRoles.length === 0 ? (
             <p className={`text-base ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>No users with roles yet.</p>
           ) : (
             usersWithRoles.map((u: any) => (
               <div 
                 key={u.id}
-                className={`flex items-center justify-between p-2 rounded border ${
+                className={`flex flex-col gap-2 p-2 rounded border sm:flex-row sm:items-center sm:justify-between ${
                   darkMode ? 'bg-sdhq-dark-800 border-sdhq-dark-600' : 'bg-white border-gray-200'
                 }`}
               >
-                <div className="flex items-center space-x-2">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <span className={`text-lg`}>{ROLE_CONFIG[u.role as Role]?.badge || '❓'}</span>
                   <span className={`font-medium ${darkMode ? 'text-white' : 'text-gray-900'}`}>{u.username}</span>
                   <span className={`text-xs px-2 py-1 rounded ${
@@ -651,11 +651,11 @@ export default function SettingsTab({
                     {typeof u.coins === 'number' ? u.coins : '—'}
                   </span>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
                   <select
                     value={u.role}
                     onChange={(e) => onUpdateRole(u.username, e.target.value as Role)}
-                    className={`px-2 py-1 rounded text-sm border ${
+                    className={`min-w-0 max-w-full flex-1 rounded border px-2 py-1 text-base sm:text-sm ${
                       darkMode 
                         ? 'bg-sdhq-dark-800 border-sdhq-dark-600 text-white' 
                         : 'bg-white border-gray-300 text-gray-900'

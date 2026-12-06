@@ -70,10 +70,10 @@ export default function HomeHeader({
   onTwitchLogin,
 }: HomeHeaderProps) {
   return (
-    <header className={headerClasses}>
+    <header className={`${headerClasses} max-sm:z-20`}>
       <div className="container mx-auto px-3 py-2.5 sm:px-4 sm:py-3">
-        <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center sm:gap-x-3 sm:gap-y-2">
-          <div className="flex min-w-0 items-center justify-self-start">
+        <div className="flex flex-col gap-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center sm:gap-x-3 sm:gap-y-2">
+          <div className="order-2 flex min-w-0 items-center sm:order-none sm:justify-self-start">
             {user ? (
               <div className="flex items-start gap-3">
                 {user.profile_image_url ? (
@@ -91,7 +91,7 @@ export default function HomeHeader({
                     <User className="w-6 h-6 text-black" />
                   </div>
                 )}
-                <div className="flex min-w-0 flex-col gap-2">
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <p
                       className={`font-semibold text-[110%] leading-snug ${darkMode ? 'text-white' : 'text-gray-800'}`}
@@ -129,7 +129,7 @@ export default function HomeHeader({
                       </div>
                     ) : (
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium border ${
+                        className={`inline-flex max-w-full items-center gap-1.5 whitespace-normal rounded-full border px-3 py-1 text-sm font-medium ${
                           darkMode
                             ? 'bg-sdhq-dark-700/60 border-sdhq-cyan-500/30 text-sdhq-cyan-300'
                             : 'bg-cyan-50 border-sdhq-cyan-200 text-sdhq-cyan-700'
@@ -142,7 +142,7 @@ export default function HomeHeader({
                     )}
                   </div>
                   {userRole === 'free' ? (
-                    <div className="flex flex-wrap items-center gap-2 origin-left scale-[0.95]">
+                    <div className="flex flex-wrap items-center gap-2 sm:origin-left sm:scale-[0.95]">
                       <Button
                         variant="outline"
                         size="sm"
@@ -164,13 +164,13 @@ export default function HomeHeader({
                       </Button>
                     </div>
                   ) : (
-                    <div className="flex flex-wrap items-center gap-2 origin-left scale-[0.95]">
+                    <div className="flex flex-wrap items-center gap-2 sm:origin-left sm:scale-[0.95]">
                       <Button
                         type="button"
                         variant="outline"
                         size="sm"
                         onClick={onDonate}
-                        className={darkMode ? 'border-white/15 text-white hover:bg-white/10' : ''}
+                        className={`max-sm:min-h-11 ${darkMode ? 'border-white/15 text-white hover:bg-white/10' : ''}`}
                       >
                         <Heart className="w-4 h-4 mr-1 shrink-0" />
                         Donate
@@ -184,9 +184,9 @@ export default function HomeHeader({
             )}
           </div>
 
-          <div className="flex flex-col items-center justify-center text-center min-w-0 justify-self-center px-1">
+          <div className="order-1 flex min-w-0 flex-col items-center justify-center px-1 text-center sm:order-none sm:justify-self-center">
             {user && (
-              <div className="flex flex-col items-center gap-1.5 group max-w-[min(100vw-2rem,28rem)]">
+              <div className="group flex max-w-full flex-col items-center gap-1 sm:max-w-[min(100vw-2rem,28rem)] sm:gap-1.5">
                 <div
                   className={`relative overflow-hidden rounded-2xl bg-black shadow-lg transition-all duration-300 group-hover:scale-105 ${
                     darkMode ? 'shadow-sdhq-cyan-500/25' : 'shadow-cyan-500/25 ring-1 ring-black/10'
@@ -198,23 +198,24 @@ export default function HomeHeader({
                     width={240}
                     height={161}
                     priority
-                    className="h-20 w-[7.5rem] object-contain p-1 sm:h-[5.5rem] sm:w-[8.2rem]"
+                    className="h-12 w-16 object-contain p-1 sm:h-[5.5rem] sm:w-[8.2rem]"
                   />
                 </div>
-                <span className="font-bold text-xl sm:text-2xl leading-tight bg-gradient-to-r from-sdhq-cyan-500 to-sdhq-green-500 bg-clip-text text-transparent transition-all duration-300">
+                <span className="bg-gradient-to-r from-sdhq-cyan-500 to-sdhq-green-500 bg-clip-text text-base font-bold leading-tight text-transparent transition-all duration-300 sm:text-2xl">
                   Stream Dreams Creator Corner
                 </span>
               </div>
             )}
           </div>
 
-          <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:justify-self-end sm:gap-x-3">
+          <div className="order-3 flex w-full min-w-0 flex-wrap items-center justify-start gap-2 sm:order-none sm:w-auto sm:justify-end sm:justify-self-end sm:gap-x-3">
             <Button
               variant="outline"
               size="sm"
               onClick={onToggleDarkMode}
               title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-              className={darkMode ? 'border-white/15 text-white hover:bg-white/10' : ''}
+              aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              className={`max-sm:min-h-11 max-sm:min-w-11 ${darkMode ? 'border-white/15 text-white hover:bg-white/10' : ''}`}
             >
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </Button>
@@ -233,7 +234,7 @@ export default function HomeHeader({
               <option value="de">DE</option>
             </select>
             {showViewAsSwitcher && onViewAsChange ? (
-              <label className="flex min-w-0 items-center gap-1.5">
+              <label className="flex min-w-0 max-sm:w-full items-center gap-1.5">
                 <span
                   className={`hidden text-xs font-semibold uppercase tracking-wide sm:inline ${
                     darkMode ? 'text-sdhq-cyan-300' : 'text-sdhq-cyan-700'
@@ -245,7 +246,7 @@ export default function HomeHeader({
                   value={viewAs}
                   onChange={(e) => onViewAsChange(e.target.value as OwnerViewAs)}
                   title="Preview the site as a regular user or subscriber. Tools still run as owner."
-                  className={`max-w-[9.5rem] rounded-xl border px-3 py-1.5 text-base transition-all ${
+                  className={`w-full max-w-full rounded-xl border px-3 py-1.5 text-base transition-all sm:w-auto sm:max-w-[9.5rem] ${
                     darkMode
                       ? 'bg-sdhq-dark-800/80 border-white/15 text-white hover:border-sdhq-cyan-400'
                       : 'bg-white border-sdhq-cyan-200 text-gray-900 hover:border-sdhq-cyan-400'
@@ -265,12 +266,12 @@ export default function HomeHeader({
                   variant="outline"
                   size="sm"
                   onClick={onOpenSettings}
-                  className={darkMode ? 'border-white/15 text-white hover:bg-white/10' : ''}
+                  className={`max-sm:min-h-11 ${darkMode ? 'border-white/15 text-white hover:bg-white/10' : ''}`}
                 >
                   <Settings className="w-4 h-4 mr-1" />
                   {settingsLabel}
                 </Button>
-                <Button variant="destructive" size="sm" onClick={onLogout} title={logoutLabel}>
+                <Button variant="destructive" size="sm" onClick={onLogout} title={logoutLabel} className="max-sm:min-h-11">
                   <LogOut className="w-4 h-4 mr-1" />
                   {logoutLabel}
                 </Button>

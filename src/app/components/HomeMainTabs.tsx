@@ -192,35 +192,46 @@ export default function HomeMainTabs({
   return (
     <Tabs value={activeTab} onValueChange={onTabChange} className="space-y-3">
       <TabsList
-        className={`grid w-full grid-cols-3 ${canAccessRnd ? 'sm:grid-cols-7' : 'sm:grid-cols-6'} ${tabListClasses}`}
+        className={cn(
+          'flex h-auto w-full max-w-full justify-start gap-1 overflow-x-auto overscroll-x-contain sm:grid sm:justify-center sm:overflow-visible',
+          canAccessRnd ? 'sm:grid-cols-7' : 'sm:grid-cols-6',
+          tabListClasses
+        )}
       >
-        <TabsTrigger value="home" className={cn('flex items-center space-x-2', tabTriggerClasses)}>
+        <TabsTrigger value="home" aria-label={t.home} className={cn('min-h-11 shrink-0 flex-col gap-0.5 px-3 sm:flex-row sm:gap-2', tabTriggerClasses)}>
           <Home className="h-4 w-4" />
+          <span className="max-w-[4.5rem] truncate text-[10px] leading-none sm:hidden">{t.home}</span>
           <span className="hidden sm:inline">{t.home}</span>
         </TabsTrigger>
-        <TabsTrigger value="educate" className={cn('flex items-center space-x-2', tabTriggerClasses)}>
+        <TabsTrigger value="educate" aria-label={t.educate} className={cn('min-h-11 shrink-0 flex-col gap-0.5 px-3 sm:flex-row sm:gap-2', tabTriggerClasses)}>
           <GraduationCap className="h-4 w-4" />
+          <span className="max-w-[4.5rem] truncate text-[10px] leading-none sm:hidden">{t.educate}</span>
           <span className="hidden sm:inline">{t.educate}</span>
         </TabsTrigger>
-        <TabsTrigger value="create" className={cn('flex items-center space-x-2', tabTriggerClasses)}>
+        <TabsTrigger value="create" aria-label={t.create} className={cn('min-h-11 shrink-0 flex-col gap-0.5 px-3 sm:flex-row sm:gap-2', tabTriggerClasses)}>
           <Wand2 className="h-4 w-4" />
+          <span className="max-w-[4.5rem] truncate text-[10px] leading-none sm:hidden">{t.create}</span>
           <span className="hidden sm:inline">{t.create}</span>
         </TabsTrigger>
-        <TabsTrigger value="analyze" className={cn('flex items-center space-x-2', tabTriggerClasses)}>
+        <TabsTrigger value="analyze" aria-label={t.analyze} className={cn('min-h-11 shrink-0 flex-col gap-0.5 px-3 sm:flex-row sm:gap-2', tabTriggerClasses)}>
           <BarChart3 className="h-4 w-4" />
+          <span className="max-w-[4.5rem] truncate text-[10px] leading-none sm:hidden">{t.analyze}</span>
           <span className="hidden sm:inline">{t.analyze}</span>
         </TabsTrigger>
-        <TabsTrigger value="kick-clips" className={cn('flex items-center space-x-2', tabTriggerClasses)}>
+        <TabsTrigger value="kick-clips" aria-label={t.kickClips} className={cn('min-h-11 shrink-0 flex-col gap-0.5 px-3 sm:flex-row sm:gap-2', tabTriggerClasses)}>
           <LayoutGrid className="h-4 w-4" />
+          <span className="max-w-[4.5rem] truncate text-[10px] leading-none sm:hidden">{t.kickClips}</span>
           <span className="hidden sm:inline">{t.kickClips}</span>
         </TabsTrigger>
-        <TabsTrigger value="settings" className={cn('flex items-center space-x-2', tabTriggerClasses)}>
+        <TabsTrigger value="settings" aria-label={t.settings} className={cn('min-h-11 shrink-0 flex-col gap-0.5 px-3 sm:flex-row sm:gap-2', tabTriggerClasses)}>
           <Settings className="h-4 w-4" />
+          <span className="max-w-[4.5rem] truncate text-[10px] leading-none sm:hidden">{t.settings}</span>
           <span className="hidden sm:inline">{t.settings}</span>
         </TabsTrigger>
         {canAccessRnd && (
-          <TabsTrigger value="rnd" className={cn('flex items-center space-x-2', tabTriggerClasses)}>
+          <TabsTrigger value="rnd" aria-label={t.rnd} className={cn('min-h-11 shrink-0 flex-col gap-0.5 px-3 sm:flex-row sm:gap-2', tabTriggerClasses)}>
             <FlaskConical className="h-4 w-4" />
+            <span className="max-w-[4.5rem] truncate text-[10px] leading-none sm:hidden">{t.rnd}</span>
             <span className="hidden sm:inline">{t.rnd}</span>
           </TabsTrigger>
         )}

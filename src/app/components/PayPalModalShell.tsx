@@ -1,5 +1,7 @@
 'use client'
 
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 
 export default function PayPalModalShell({
@@ -13,8 +15,11 @@ export default function PayPalModalShell({
   onClose: () => void
   children: React.ReactNode
 }) {
-  return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50">
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  if (!mounted) return null
+  return createPortal(
+    <div className="fixed inset-0 z-[200] overflow-y-auto bg-black/50">
       <div className="flex min-h-full items-center justify-center p-4 py-8">
         <div
           className={`${darkMode ? 'bg-sdhq-dark-800' : 'bg-white'} w-full max-w-md max-h-[min(90vh,100dvh-2rem)] overflow-y-auto rounded-xl p-6 shadow-2xl`}
@@ -32,6 +37,7 @@ export default function PayPalModalShell({
           {children}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

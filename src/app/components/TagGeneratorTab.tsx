@@ -114,7 +114,7 @@ export default function TagGeneratorTab({
 
   return (
     <div className="p-0">
-      <div className="mb-3 flex justify-center gap-3">
+      <div className="mb-3 flex w-full min-w-0 flex-wrap justify-center gap-3">
         {bannerLogos.map((platform) => (
           <img
             key={platform.id}
@@ -193,14 +193,17 @@ export default function TagGeneratorTab({
             >
               Number of Tags: {tagCount}
             </label>
-            <input
-              type="range"
-              min="5"
-              max="30"
-              value={tagCount}
-              onChange={(e) => setTagCount(parseInt(e.target.value, 10))}
-              className="w-full h-2 bg-sdhq-cyan-500 rounded-lg appearance-none cursor-pointer"
-            />
+            <label className="flex min-h-11 items-center sm:min-h-0">
+              <input
+                type="range"
+                min="5"
+                max="30"
+                value={tagCount}
+                aria-label="Number of tags"
+                onChange={(e) => setTagCount(parseInt(e.target.value, 10))}
+                className="h-11 w-full cursor-pointer sm:h-2 sm:appearance-none sm:rounded-lg sm:bg-sdhq-cyan-500"
+              />
+            </label>
             <div className="flex justify-between text-sm mt-1 text-gray-500">
               <span>5</span>
               <span>30</span>

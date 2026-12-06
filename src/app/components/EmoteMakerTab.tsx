@@ -474,11 +474,11 @@ export default function EmoteMakerTab({
               ))}
             </div>
             <label className={`mt-3 flex items-center gap-2 text-sm ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-              <input type="checkbox" checked={transparent} onChange={(event) => setTransparent(event.target.checked)} />
+              <input type="checkbox" className="h-6 w-6 shrink-0" checked={transparent} onChange={(event) => setTransparent(event.target.checked)} />
               Transparent background
             </label>
             <label className={`mt-2 flex items-center gap-2 text-sm ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-              <input type="checkbox" checked={crisp} onChange={(event) => setCrisp(event.target.checked)} />
+              <input type="checkbox" className="h-6 w-6 shrink-0" checked={crisp} onChange={(event) => setCrisp(event.target.checked)} />
               Sharp pixels when scaled down
             </label>
           </div>
@@ -552,10 +552,10 @@ export default function EmoteMakerTab({
                 {emotePresetsInGroup(group.id).map((item) => {
                   const active = item.id === preset.id
                   return (
-                    <div key={item.id} className="flex items-start gap-2">
+                    <div key={item.id} className="flex min-h-11 items-center gap-2">
                       <input
                         type="checkbox"
-                        className="mt-2"
+                        className="h-6 w-6 shrink-0 accent-cyan-400"
                         checked={selected[item.id] !== false}
                         aria-label={`Include ${item.name} in zip`}
                         onChange={(event) => setSelected((current) => ({ ...current, [item.id]: event.target.checked }))}
@@ -563,7 +563,7 @@ export default function EmoteMakerTab({
                       <button
                         type="button"
                         onClick={() => setActiveId(item.id)}
-                        className={`min-w-0 flex-1 rounded-xl px-2 py-1.5 text-left ${
+                        className={`min-h-11 min-w-0 flex-1 rounded-xl px-2 py-1.5 text-left ${
                           active
                             ? 'bg-gradient-to-r from-sdhq-cyan-500 to-sdhq-green-500 text-black'
                             : darkMode
@@ -650,10 +650,10 @@ export default function EmoteMakerTab({
               )}
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <label className={`text-xs ${muted}`}>
+              <label className={`flex min-h-11 w-full items-center gap-2 text-xs sm:min-h-0 ${muted}`}>
                 Zoom
                 <input
-                  className="ml-2 align-middle"
+                  className="h-11 min-w-0 flex-1 sm:h-2"
                   type="range"
                   min={0.2}
                   max={4}

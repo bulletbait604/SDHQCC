@@ -173,7 +173,7 @@ export default function DonatePopup({
               key={amount}
               type="button"
               onClick={() => setDonateAmount(amount)}
-              className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
+              className={`min-h-11 rounded-lg px-4 py-2 text-sm font-medium transition-colors sm:min-h-0 sm:px-3 sm:py-1 ${
                 donateAmount === amount
                   ? 'bg-pink-500 text-white'
                   : darkMode

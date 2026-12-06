@@ -126,7 +126,7 @@ export default function AlgorithmInsightsSection({
           Algorithm Insight
         </h3>
 
-        <div className="flex justify-center gap-3 mb-3">
+        <div className="mb-3 flex w-full min-w-0 flex-wrap justify-center gap-3">
           {platformsBannerLogos.map((platform) => (
             <img
               key={platform.id}

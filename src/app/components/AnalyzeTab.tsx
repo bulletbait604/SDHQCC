@@ -181,7 +181,7 @@ export default function AnalyzeTab({
   )}
 
   {/* Platform Logos */}
-  <div className="flex justify-center gap-3 mb-3">
+  <div className="mb-3 flex w-full min-w-0 flex-wrap justify-center gap-3">
     {platformsBannerLogos.map((platform) => (
       <img
         key={platform.id}
@@ -267,7 +267,7 @@ export default function AnalyzeTab({
           <label className={`block text-sm font-semibold tracking-wider uppercase mb-3 ${darkMode ? 'text-sdhq-cyan-400' : 'text-sdhq-cyan-600'}`}>
             Video File
           </label>
-          <div className="flex gap-3">
+          <div className="flex min-w-0 flex-col gap-3 sm:flex-row">
             <input
               type="file"
               accept="video/mp4,video/webm,video/quicktime,video/x-msvideo"
@@ -276,7 +276,7 @@ export default function AnalyzeTab({
                 setClipFile(file)
               }}
               disabled={isAnalyzingClip}
-              className={`flex-1 px-4 py-3 rounded-xl text-base outline-none transition-all duration-300 ${
+              className={`w-full min-w-0 max-w-full flex-1 px-4 py-3 rounded-xl text-base outline-none transition-all duration-300 ${
                 darkMode 
                   ? 'bg-sdhq-dark-900/80 border-sdhq-cyan-500/30 text-gray-300 focus:border-sdhq-cyan-500 focus:shadow-[0_0_20px_rgba(6,182,212,0.3)]' 
                   : 'bg-white/80 border-sdhq-cyan-300 text-gray-800 focus:border-sdhq-cyan-500 focus:shadow-[0_0_20px_rgba(6,182,212,0.2)]'
