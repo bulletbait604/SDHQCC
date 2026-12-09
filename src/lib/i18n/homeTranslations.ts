@@ -44,6 +44,9 @@ export const homeTranslations = {
     bannerPromptHint:
       'Describe how AI Fill should extend or edit the image. This section stays visible. Crop and Stretch do not send it.',
     bannerPromptPlaceholder: 'Continue the background and keep the logo in the center.',
+    ai: 'AI',
+    aiPromptBuilderDesc:
+      'Turn a plain request into a finished prompt tuned for the AI you pick.',
     emoteMaker: 'Emote Maker',
     emoteMakerDesc:
       'Describe an emote or upload art you already have. Export files at the official sizes for YouTube, Facebook, Twitch, and Kick.',
@@ -124,6 +127,9 @@ export const homeTranslations = {
     bannerPromptHint:
       'Describe cómo Relleno IA debe ampliar o editar la imagen. Esta sección siempre está visible. Recortar y Estirar no la envían.',
     bannerPromptPlaceholder: 'Continúa el fondo y mantén el logo en el centro.',
+    ai: 'AI',
+    aiPromptBuilderDesc:
+      'Convierte un pedido sencillo en un prompt listo, ajustado a la IA que elijas.',
     emoteMaker: 'Creador de emotes',
     emoteMakerDesc:
       'Describe un emote o sube un dibujo. Exporta archivos en los tamaños oficiales de YouTube, Facebook, Twitch y Kick.',
@@ -204,6 +210,9 @@ export const homeTranslations = {
     bannerPromptHint:
       'Décrivez comment le Remplissage IA doit étendre ou modifier l’image. Cette section reste visible. Recadrer et Étirer ne l’envoient pas.',
     bannerPromptPlaceholder: 'Prolonger l’arrière-plan et garder le logo au centre.',
+    ai: 'AI',
+    aiPromptBuilderDesc:
+      'Transforme une demande simple en prompt prêt à coller, adapté à l’IA choisie.',
     emoteMaker: 'Créateur d’emotes',
     emoteMakerDesc:
       'Décrivez un emote ou importez un dessin. Exportez des fichiers aux tailles officielles de YouTube, Facebook, Twitch et Kick.',
@@ -284,6 +293,9 @@ export const homeTranslations = {
     bannerPromptHint:
       'Beschreiben Sie, wie die KI-Füllung das Bild erweitern oder bearbeiten soll. Dieser Bereich bleibt immer sichtbar. Zuschneiden und Strecken senden ihn nicht.',
     bannerPromptPlaceholder: 'Hintergrund fortsetzen und das Logo in der Mitte halten.',
+    ai: 'AI',
+    aiPromptBuilderDesc:
+      'Macht aus einer einfachen Anfrage einen fertigen Prompt für die gewählte KI.',
     emoteMaker: 'Emote-Maker',
     emoteMakerDesc:
       'Emote beschreiben oder vorhandene Grafik hochladen. Export in den offiziellen Größen für YouTube, Facebook, Twitch und Kick.',
