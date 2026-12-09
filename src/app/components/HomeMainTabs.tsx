@@ -15,6 +15,7 @@ import Post4MeTab from '@/app/components/Post4MeTab'
 import BackgroundRemoverTab from '@/app/components/BackgroundRemoverTab'
 import BannerSizerTab from '@/app/components/BannerSizerTab'
 import EmoteMakerTab from '@/app/components/EmoteMakerTab'
+import PromptBuilderTab from '@/app/components/PromptBuilderTab'
 import AnalyzeTab from '@/app/components/AnalyzeTab'
 import TrendingVidsTab from '@/app/components/TrendingVidsTab'
 import SettingsTab from '@/app/components/SettingsTab'
@@ -285,6 +286,7 @@ export default function HomeMainTabs({
                 post4me: t.post4me,
                 banners: t.bannerSizer,
                 emotes: t.emoteMaker,
+                ai: t.ai,
               }}
               pickToolLabel={t.createPickTool}
               darkMode={darkMode}
@@ -362,6 +364,17 @@ export default function HomeMainTabs({
                 hasUnlimitedAccess={hasUnlimitedAccess}
                 refreshBalance={refreshBalance}
                 onActivityLog={onActivityLog}
+              />
+            </TabsContent>
+
+            <TabsContent value="ai">
+              <PromptBuilderTab
+                darkMode={darkMode}
+                subtitleClasses={subtitleClasses}
+                description={
+                  t.aiPromptBuilderDesc ||
+                  'Turn a plain request into a finished prompt tuned for the AI you pick.'
+                }
               />
             </TabsContent>
 

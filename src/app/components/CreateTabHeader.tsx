@@ -1,10 +1,10 @@
 'use client'
 
-import { Hash, Image as ImageIcon, RectangleHorizontal, Scissors, Send, Smile } from 'lucide-react'
+import { Bot, Hash, Image as ImageIcon, RectangleHorizontal, Scissors, Send, Smile } from 'lucide-react'
 import { TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn } from '@/lib/utils'
 
-export type CreateSubTab = 'thumbnail' | 'tags' | 'background' | 'post4me' | 'banners' | 'emotes'
+export type CreateSubTab = 'thumbnail' | 'tags' | 'background' | 'post4me' | 'banners' | 'emotes' | 'ai'
 
 export interface CreateTabLabels {
   thumbnail: string
@@ -13,6 +13,7 @@ export interface CreateTabLabels {
   post4me: string
   banners: string
   emotes: string
+  ai: string
 }
 
 const SUB_TAB_META: Record<
@@ -25,6 +26,7 @@ const SUB_TAB_META: Record<
   post4me: { icon: Send, shortLabel: 'Post4Me' },
   banners: { icon: RectangleHorizontal, shortLabel: 'Banners' },
   emotes: { icon: Smile, shortLabel: 'Emotes' },
+  ai: { icon: Bot, shortLabel: 'AI' },
 }
 
 export function createTabTitle(subTab: CreateSubTab, labels: CreateTabLabels): string {

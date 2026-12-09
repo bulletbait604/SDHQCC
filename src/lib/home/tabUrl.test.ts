@@ -13,6 +13,13 @@ test('legacy resource-hub links still open Educate', () => {
   assert.equal(parseHomeTabFromSearch('?tab=resource-hub').tab, 'educate')
 })
 
+test('ai prompt builder is a normal Create sub tab', () => {
+  const parsed = parseHomeTabFromSearch('?tab=create&create=ai')
+  assert.equal(parsed.tab, 'create')
+  assert.equal(parsed.create, 'ai')
+  assert.equal(buildTabQuery({ tab: 'create', create: 'ai' }).get('create'), 'ai')
+})
+
 test('emote maker is a normal Create sub tab', () => {
   const parsed = parseHomeTabFromSearch('?tab=create&create=emotes')
   assert.equal(parsed.tab, 'create')
