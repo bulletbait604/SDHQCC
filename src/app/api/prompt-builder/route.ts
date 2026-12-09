@@ -64,12 +64,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: parsed.error }, { status: 400 })
   }
 
-  const forwarded = request.headers.get('x-forwarded-for') || ''
-  const realIp = request.headers.get('x-real-ip') || ''
   const limit = await consumePromptBuilderRateLimit(clientIpFromHeaders(request.headers))
-  console.info(
-    `[prompt-builder] ipshape forwardedParts=${forwarded ? forwarded.split(',').length : 0} firstLen=${forwarded.split(',')[0]?.trim().length || 0} realLen=${realIp.trim().length}`
-  )
   if (!limit.allowed) {
     return NextResponse.json(
       {
