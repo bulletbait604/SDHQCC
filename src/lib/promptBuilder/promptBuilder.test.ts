@@ -56,6 +56,7 @@ test('system prompt splits multi-part asks and tailors each platform', () => {
   assert.match(prompt, /NHL/)
   assert.match(prompt, /World Championship/)
   assert.match(prompt, /sensible defaults/)
+  assert.match(prompt, /Never invent a calendar year/)
   assert.match(prompt, /current-data/)
   assert.match(prompt, /ONLY|only the finished prompt/i)
   assert.match(PLATFORM_STYLE_NOTES.claude, /<role>/)
