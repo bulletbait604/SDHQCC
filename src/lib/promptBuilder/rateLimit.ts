@@ -154,8 +154,8 @@ async function bumpCounter(
   collection: Collection<CounterDoc>,
   id: string,
   ttlMs: number
-): Promise<number> {
-  await collection.updateOne(
+): Promise<{ count: number; upserted: boolean }> {
+  const result = await collection.updateOne(
     { _id: id },
     {
       $inc: { count: 1 },
@@ -165,17 +165,22 @@ async function bumpCounter(
   )
   const doc = await collection.findOne({ _id: id })
   if (!doc || typeof doc.count !== 'number') throw new Error('Rate limit counter did not return a count')
-  return doc.count
+  return { count: doc.count, upserted: result.upsertedCount === 1 }
 }
 
 async function decideMongoLimit(subject: string, now: number): Promise<RateLimitDecision> {
   const collection = await counterCollection()
   const minuteId = `${subject}:m:${Math.floor(now / 60_000)}`
   const dayId = `${subject}:d:${utcDayKey(now)}`
-  const [minuteCount, dayCount] = await Promise.all([
+  const [minute, day] = await Promise.all([
     bumpCounter(collection, minuteId, 2 * 60_000),
     bumpCounter(collection, dayId, 2 * 24 * 60 * 60 * 1000),
   ])
+  const minuteCount = minute.count
+  const dayCount = day.count
+  console.info(
+    `[prompt-builder] limit bucket=${subject.slice(0, 8)} minute=${minuteCount} day=${dayCount} freshMinute=${minute.upserted}`
+  )
 
   if (dayCount > PROMPT_BUILDER_LIMITS.perDay) {
     return decision({
