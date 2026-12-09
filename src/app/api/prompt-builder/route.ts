@@ -111,6 +111,7 @@ export async function POST(request: NextRequest) {
         perDay: PROMPT_BUILDER_LIMITS.perDay,
         minuteRemaining: limit.minuteRemaining,
         dayRemaining: limit.dayRemaining,
+        store: limit.store,
       },
     })
   } catch (error) {

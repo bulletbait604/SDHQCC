@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { MongoClient, type Collection } from 'mongodb'
+import type { Collection } from 'mongodb'
 
 export const PROMPT_BUILDER_LIMITS = {
   perMinute: 10,
@@ -29,9 +29,8 @@ type CounterDoc = {
 }
 
 const memoryStore = new Map<string, MemoryBucket>()
-let mongoClientPromise: Promise<MongoClient> | null = null
 let mongoDownUntil = 0
-let mongoIndexReady = false
+let mongoIndexAttempted = false
 
 export function rateLimitSubject(ip: string): string {
   return createHash('sha256').update(`sdhq-prompt-builder:${ip}`).digest('hex').slice(0, 24)
@@ -133,28 +132,20 @@ export function decideMemoryLimit(
   })
 }
 
-function mongoClient(): Promise<MongoClient> {
-  const uri = process.env.MONGODB_URI
-  if (!uri) throw new Error('MONGODB_URI is not set')
-  if (!mongoClientPromise) {
-    const client = new MongoClient(uri, {
-      serverSelectionTimeoutMS: 2500,
-      connectTimeoutMS: 2500,
-    })
-    mongoClientPromise = client.connect().catch((error: unknown) => {
-      mongoClientPromise = null
-      throw error
-    })
-  }
-  return mongoClientPromise
-}
-
 async function counterCollection(): Promise<Collection<CounterDoc>> {
-  const client = await mongoClient()
+  const { default: clientPromise } = await import('@/lib/mongodb')
+  const client = await clientPromise
   const collection = client.db('sdhq').collection<CounterDoc>('promptBuilderRate')
-  if (!mongoIndexReady) {
-    await collection.createIndex({ expireAt: 1 }, { expireAfterSeconds: 0 })
-    mongoIndexReady = true
+  if (!mongoIndexAttempted) {
+    mongoIndexAttempted = true
+    try {
+      await collection.createIndex({ expireAt: 1 }, { expireAfterSeconds: 0 })
+    } catch (error) {
+      console.warn(
+        '[prompt-builder] rate limit index skipped:',
+        error instanceof Error ? error.message : 'unknown'
+      )
+    }
   }
   return collection
 }
@@ -164,17 +155,17 @@ async function bumpCounter(
   id: string,
   ttlMs: number
 ): Promise<number> {
-  const updated = await collection.findOneAndUpdate(
+  await collection.updateOne(
     { _id: id },
     {
       $inc: { count: 1 },
       $setOnInsert: { expireAt: new Date(Date.now() + ttlMs) },
     },
-    { upsert: true, returnDocument: 'after' }
+    { upsert: true }
   )
-  const count = updated.value?.count
-  if (typeof count !== 'number') throw new Error('Rate limit counter did not return a count')
-  return count
+  const doc = await collection.findOne({ _id: id })
+  if (!doc || typeof doc.count !== 'number') throw new Error('Rate limit counter did not return a count')
+  return doc.count
 }
 
 async function decideMongoLimit(subject: string, now: number): Promise<RateLimitDecision> {
